@@ -22,7 +22,6 @@ cd claude-config
 bash install.sh
 ```
 
-- Backs up existing files to `~/.claude/backups/config-<timestamp>.tar.gz`
 - Merges `settings.json`, keeps the target machine's permission allowlist
 - Adds marketplaces and installs enabled plugins if `claude` CLI is present
 

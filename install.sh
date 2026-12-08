@@ -4,18 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE="$ROOT/claude"
 TARGET="${CLAUDE_HOME:-$HOME/.claude}"
-STAMP="$(date +%Y%m%d%H%M%S)"
 
-mkdir -p "$TARGET/backups"
-backup_items=()
-for item in CLAUDE.md settings.json output-styles skills hooks; do
-  if [ -e "$TARGET/$item" ]; then backup_items+=("$item"); fi
-done
-if [ "${#backup_items[@]}" -gt 0 ]; then
-  tar -czf "$TARGET/backups/config-$STAMP.tar.gz" -C "$TARGET" "${backup_items[@]}"
-  echo "Backup: $TARGET/backups/config-$STAMP.tar.gz"
-fi
-
+mkdir -p "$TARGET"
 cp "$SOURCE/CLAUDE.md" "$TARGET/"
 mkdir -p "$TARGET/output-styles" "$TARGET/skills" "$TARGET/hooks"
 cp -r "$SOURCE/output-styles/." "$TARGET/output-styles/"
