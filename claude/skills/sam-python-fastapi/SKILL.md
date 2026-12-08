@@ -17,7 +17,7 @@ Shared rules for all layouts:
 - Group business code by domain in `modules/<domain>/`, not by role. Add a module per domain, never grow a flat `services/` with dozens of files.
 - Every deployable process has `main.py`, `lifecycle.py`, `settings.py`.
 - Clients and engines are created in `lifecycle.py` and injected with `Depends()`. No module-level client instances.
-- Backends behind an interface: `base.py` (abstract) + implementations + `factory.py`.
+- External services and model backends live in `clients/<capability>/`: `base.py` (abstract) + implementations + `factory.py`. Same naming in every layout.
 
 ## A. Single Service
 ```
@@ -29,7 +29,7 @@ src/<package>/
     errors.py            AppError hierarchy and exception handlers
     middlewares.py       request id, process time, access log
     logging.py
-  clients/               llm.py, ocr.py, stt.py, shared by several modules
+  clients/               <capability>/ with base.py, implementations, factory.py
   schemas/
     base.py              BaseRequest, BaseResponse, ErrorResponse
   modules/
@@ -80,8 +80,11 @@ src/<package>/
     engine.py            async engine and session factory
     entities/            SQLAlchemy ORM models
     repositories/        one repository per aggregate
-  ports/                 interfaces: object_store.py, ocr.py, llm.py, queue.py
-  adapters/              implementations: minio.py, s3.py, openai_llm.py, webhook.py
+  clients/
+    <capability>/        storage/, llm/, ocr/, notifier/
+      base.py            abstract interface that services depend on
+      <impl>.py          minio.py, s3.py, openai.py, webhook.py
+      factory.py         picks the implementation from settings
   modules/
     <domain>/
       router.py  schemas.py  service.py  dependencies.py
@@ -134,4 +137,4 @@ alembic.ini
 ## Testing
 - pytest, pytest-asyncio, `httpx.AsyncClient` with ASGI transport.
 - `tests/` mirrors `src/<package>/`: `tests/modules/<domain>/`, `tests/fixtures/`, `conftest.py`.
-- Unit tests use fakes for ports. Integration tests use a real Postgres container.
+- Unit tests use fakes implementing `clients/<capability>/base.py`. Integration tests use a real Postgres container.
