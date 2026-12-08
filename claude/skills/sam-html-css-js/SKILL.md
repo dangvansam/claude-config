@@ -16,73 +16,35 @@ Load `sam-ui-design` for the visual system. Every page uses its tokens, themes, 
 - Charts as inline SVG using `--chart-*` tokens.
 - Open the page in both themes and at 360px width before handing it over.
 
-## Stack Rules
-- Semantic HTML, accessible markup
-- Mobile-first responsive design
-- Vanilla JS: class-based, modular
-
 ## HTML
-- Use semantic tags: header, nav, main, section, article, aside, footer
-- Accessible: proper aria labels, alt text, role attributes
-- Use data attributes for JS hooks: `data-action="toggle"`
-- Never use inline styles or inline event handlers
-- Keep markup clean — no unnecessary wrapper divs
-- Use proper heading hierarchy (h1 → h2 → h3)
-- Forms: use label with for, proper input types, required attribute
+- Semantic tags: header, nav, main, section, article, aside, footer. Heading levels in order.
+- `data-action` attributes as JS hooks. No inline styles, no inline event handlers.
+- Forms: `label` bound with `for`, correct input types, `required` where needed.
+- No wrapper divs without a layout purpose.
 
 ## CSS
-- Mobile-first: write base styles for mobile, add media queries for larger screens
 - Colors, radius, shadow, and fonts only through the `sam-ui-design` tokens. No literals in component rules.
-- BEM naming: `block__element--modifier`
-- Use flexbox and grid — no floats for layout
-- Use rem for font sizes, em for component spacing
-- Use clamp() for fluid typography
-- Keep specificity low — avoid !important and deep nesting
-- One CSS file per component or section
+- BEM naming: `block__element--modifier`.
+- Mobile-first: base rules for small screens, `min-width` media queries upward.
+- Flexbox and grid for layout. Type sizes in px from the `sam-ui-design` scale.
+- Low specificity: single class selectors, no `!important` outside the reduced-motion rule, no deep nesting.
 
-## JavaScript (Vanilla)
-- Use ES6+ modules: import/export
-- Class-based design for all components and services
-- camelCase for variables/functions, PascalCase for classes
-- Use const by default, let when reassignment needed, never var
-- Use async/await for async operations, never raw callbacks
-- Use template literals for string interpolation
-- Use destructuring for objects and arrays
-- Event delegation on parent elements, not individual items
-- Use fetch API with a wrapper class for HTTP calls
-- One controller class per behavior, constructed with its dependencies, started at the bottom of the script
-- Use CustomEvent for component communication
+## JavaScript
+- One controller class per behavior, constructed with its dependencies, started at the bottom of the script.
+- No free functions. `const` by default, never `var`. async/await, never raw callbacks.
+- Event delegation on a parent with `closest('[data-action="..."]')`.
+- HTTP through one client class wrapping `fetch`.
+- `CustomEvent` for communication between controllers.
+- Cache element references. `requestAnimationFrame` for animation, debounce scroll and resize handlers.
 
-## File Structure
-For multi-page static sites. Single demos stay in one file.
+## Multi-Page Sites
+Single demos stay in one file. Static sites with several pages split into:
 ```
-assets/
-  css/
-    base/
-    components/
-    layouts/
-    utilities/
-    main.css
-  js/
-    components/
-    services/
-    utils/
-    app.js
-  images/
-  fonts/
 index.html
+assets/
+  css/        tokens.css, base.css, components/, layouts/
+  js/         app.js, components/, services/
+  images/
 ```
-
-## Performance
-- Lazy load images with loading="lazy"
-- Defer non-critical JS with defer attribute
-- Minimize DOM queries — cache element references
-- Use requestAnimationFrame for animations
-- Debounce scroll and resize handlers
-
-## Accessibility
-- Keyboard navigable: all interactive elements focusable
-- Color contrast ratio: minimum 4.5:1
-- Screen reader friendly: proper ARIA, live regions
-- Skip navigation link
-- Focus management for modals and dynamic content
+- ES modules with `import` and `export`, one class per file.
+- Images with `loading="lazy"`, scripts with `defer`.

@@ -30,7 +30,7 @@ The one allowed use of gradient and blur. Kept to a few focal points per screen.
 - Glow button: the single hero action of a screen, fully round, same gradient and shadow, 4px accent ring growing to 8px on hover.
 - Progress rails, scan sweeps, and live indicators may fade within the accent hue or to transparent.
 - Dot-grid backdrop for canvas or flow views, drawn with a radial gradient at low opacity.
-- `backdrop-blur` only on overlays floating above content: modals scrims, floating toolbars, labels over images.
+- `backdrop-blur` only on overlays floating above content: modal scrims, floating toolbars, labels over images.
 - Rules: one hue per gradient (light to dark of the accent, or accent to transparent), vertical or along the direction of travel. Regular buttons, cards, and page backgrounds stay flat.
 
 ## Never
