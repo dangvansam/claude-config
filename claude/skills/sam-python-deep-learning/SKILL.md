@@ -7,7 +7,7 @@ description: Python deep learning — PyTorch/TensorFlow, model training, infere
 
 ## Project Structure
 ```
-src/ml/
+src/<package>/ml/
   models/
     architectures/
     layers/
@@ -23,10 +23,17 @@ src/ml/
     transforms/
     loaders/
   utils/
-configs/               experiment and model yaml
-scripts/               train.py, evaluate.py, export.py
+configs/
+  train.yaml             default run
+  model/  data/  trainer/
+  experiment/            overrides only what differs from train.yaml
+scripts/
+  train.py  evaluate.py  export.py
+notebooks/               exploration only, move reusable code into src/
+data/
+  raw/  interim/  processed/      gitignored, raw is never modified
+outputs/<run>/           checkpoints, logs, metrics per run, gitignored
 tests/ml/
-outputs/               checkpoints, logs, metrics (gitignored)
 ```
 
 ## Model Design

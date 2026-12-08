@@ -9,81 +9,24 @@ description: Fullstack Python AI — FastAPI + WebSocket + async backend, PyTorc
 - Efficient GPU utilization, production-ready deployment
 
 ## Project Structure
+Backend layout comes from `sam-python-fastapi` (A, B, or C). ML layout from `sam-python-deep-learning`. Frontend from `sam-react-frontend`.
 ```
 project/
-  src/
-    app/
-      api/
-        routes/
-        middlewares/
-        dependencies/
-        websocket/
-      config/
-        settings.py
-      schemas/
-      services/
-        <domain>/
-        engines/
-      database/
-        entities/
-        repositories/
-      utils/
-      main.py
-    ml/
-      models/
-        architectures/
-        layers/
-      training/
-        trainers/
-        callbacks/
-        losses/
-      inference/
-        predictors/
-        postprocessors/
-      data/
-        datasets/
-        transforms/
-        loaders/
-      utils/
-  web/
-    src/
-      components/
-        ui/
-        common/
-        layouts/
-        pages/
-      hooks/
-      services/
-      store/
-      types/
-      lib/
-      api/
-      App.tsx
-      main.tsx
-    Dockerfile
-    package.json
-    components.json
+  src/<package>/         FastAPI backend, layout A, B, or C
+    ml/                  training and inference, when the project trains models
+  web/                   React + Shadcn frontend
+    src/  package.json  components.json  Dockerfile
   tests/
-    api/
-    services/
-    ml/
-    fixtures/
-    conftest.py
   configs/
   prompts/
-  assets/
   scripts/
-  docker/
+    eval/  data/
+  deploy/docker/         api.Dockerfile, worker.Dockerfile, <engine>.Dockerfile
+  migrations/            only with layout C
   docs/
-  pyproject.toml
-  uv.lock
-  Dockerfile
-  docker-compose.yml
-  docker-compose.prod.yml
-  .env.example
+  pyproject.toml  uv.lock  Makefile
+  docker-compose.yml  .env.example
 ```
-
----
 
 ## Backend — FastAPI + WebSocket + Async
 

@@ -11,6 +11,21 @@ description: Docker / Docker Compose / infrastructure — containerization, mult
 - Never hardcode secrets or config — use env vars and .env files
 - Stateless services, ready for horizontal scaling
 
+## Layout
+```
+Dockerfile                    single-service projects
+docker-compose.yml            all services, profiles: infra, app, worker, gpu
+deploy/docker/                multi-service projects
+  api.Dockerfile  worker.Dockerfile  <engine>.Dockerfile
+  config/                     postgres, redis, milvus, nginx configs
+  scripts/                    entrypoints, init and repair scripts
+.dockerignore  .env.example
+```
+- Compose profiles: `infra` (postgres, redis, minio), `app` (api, worker, web), `gpu` (engines).
+- GPU only on engine services via `deploy.resources.reservations.devices`.
+- Mount `$HF_HOME` read-only into engine containers.
+- Makefile wraps compose: `make infra`, `make app`, `make down`, `make migrate`.
+
 ## Dockerfile
 - Use official slim/alpine base images
 - Multi-stage builds: build stage → production stage

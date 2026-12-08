@@ -42,25 +42,29 @@ Keep every artifact inside the repo root. Never write to `/tmp`, `$HOME`, or sib
 - Docker: mount `$HF_HOME` as a volume and set `HF_HOME` to the mount path inside the container.
 
 ## New Project Setup
-1. Scaffold the layout before writing code. All application code lives under `src/`. Add only the directories the project needs:
+1. Pick the backend layout from `sam-python-fastapi`: A single service, B multi-service AI, C service with database. Scaffold only the directories the project needs:
    ```
-   src/app/        FastAPI service (layout in sam-python-fastapi)
-   src/ml/         training and inference (layout in sam-python-deep-learning)
-   web/            React frontend (layout in sam-react-frontend)
-   tests/          mirrors src/, plus fixtures/ and conftest.py
-   configs/        yaml configs
-   prompts/        LLM prompt files
-   assets/         static references, fonts, images
-   scripts/        CLI entrypoints: run, eval, data prep, model fetch
-   docker/         entrypoints and extra Dockerfiles
-   docs/
+   src/<package>/   all Python code, installed with `uv sync`
+   web/             React frontend
+   tests/           mirrors src/<package>/, plus fixtures/ and conftest.py
+   configs/         yaml configs and data-driven rules
+   prompts/         shared prompt files
+   assets/          static references, fonts, images
+   scripts/         eval/, data/, one-off tools
+   notebooks/       exploration only
+   deploy/docker/   Dockerfiles, service configs, entrypoints (multi-service)
+   migrations/      Alembic, layout C only
+   docs/            all extra markdown docs, nothing else at root
    data/  outputs/  third_party/  tmp/  .venv/        gitignored
-   pyproject.toml  uv.lock  .python-version  .env.example  .gitignore  .dockerignore
-   Dockerfile  docker-compose.yml  README.md  CLAUDE.md
+   pyproject.toml  uv.lock  .python-version  Makefile  .env.example
+   .gitignore  .dockerignore  Dockerfile  docker-compose.yml  README.md  CLAUDE.md
    ```
-   Python tooling: `uv` for venv and dependencies, `pyproject.toml` only, no `requirements.txt`.
-2. `.gitignore`: `.venv/`, `tmp/`, `data/`, `outputs/`, `third_party/`, `.env`, caches.
-3. Enforce rules with tools, not prose: formatter + linter (`ruff` / `eslint` + `prettier`), type checker (`mypy` / `tsc --strict`), `pre-commit`, commit message lint.
+   - `uv init --package`, `pyproject.toml` only, no `requirements.txt`.
+   - Root stays clean: no `.env.bak*`, `*_backup/`, `*.egg-info`, stray test scripts.
+2. `.gitignore`: `.venv/`, `tmp/`, `data/`, `outputs/`, `third_party/`, `.env*` except `.env.example`, `*.egg-info`, caches.
+3. Enforce rules with tools, not prose:
+   - `ruff` lint and format, `mypy` or `pyright`, `pytest`, `pre-commit`, commit message lint
+   - `Makefile` targets: `install`, `run`, `test`, `lint`, `format`, `migrate`, `infra`, `app`, `down`, `eval`
 4. Create a project `CLAUDE.md` under 100 lines, derived from two sources:
    - the project goal: confirm purpose, scope, and key requirements with the user first
    - the matching `sam-*` skills: distill only the rules that matter for this project, do not copy whole skills
@@ -72,6 +76,7 @@ Keep every artifact inside the repo root. Never write to `/tmp`, `$HOME`, or sib
    - **Commands**: exact setup, run, test, lint, build, docker commands
    - **Conventions**: stack rules from the `sam-*` skills that this project relies on
    - **Gotchas**: constraints, pitfalls, and mistakes Claude repeated here (append as they happen)
+   - tool sections such as GitNexus go last, after project context
 6. Keep the project `CLAUDE.md` current: update Commands, Structure, and Gotchas when they change.
 
 ## Git
