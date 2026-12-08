@@ -7,18 +7,28 @@ description: Python with FastAPI — async REST APIs, WebSocket, Pydantic models
 
 ## Project Structure
 ```
-app/
+src/app/
   api/
-    routes/
+    routes/            one router per resource
     middlewares/
     dependencies/
-  services/
-  schemas/
-  models/
-  database/
+    websocket/
   config/
+    settings.py        Pydantic Settings
+  schemas/             request and response models
+  services/
+    <domain>/          one package per business domain
+    engines/           model backends and external clients
+  database/
+    entities/
+    repositories/
   utils/
   main.py
+tests/
+  api/
+  services/
+  fixtures/
+  conftest.py
 ```
 
 ## FastAPI Specifics

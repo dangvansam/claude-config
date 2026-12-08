@@ -42,13 +42,23 @@ Keep every artifact inside the repo root. Never write to `/tmp`, `$HOME`, or sib
 - Docker: mount `$HF_HOME` as a volume and set `HF_HOME` to the mount path inside the container.
 
 ## New Project Setup
-1. Scaffold the layout before writing code. Use the project tree from the matching `sam-*` skill; otherwise:
+1. Scaffold the layout before writing code. All application code lives under `src/`. Add only the directories the project needs:
    ```
-   src/  tests/  scripts/  configs/  docs/
-   data/  outputs/  third_party/  tmp/  .venv/
-   .env.example  .gitignore  README.md  CLAUDE.md
-   pyproject.toml | package.json  Dockerfile  docker-compose.yml
+   src/app/        FastAPI service (layout in sam-python-fastapi)
+   src/ml/         training and inference (layout in sam-python-deep-learning)
+   web/            React frontend (layout in sam-react-frontend)
+   tests/          mirrors src/, plus fixtures/ and conftest.py
+   configs/        yaml configs
+   prompts/        LLM prompt files
+   assets/         static references, fonts, images
+   scripts/        CLI entrypoints: run, eval, data prep, model fetch
+   docker/         entrypoints and extra Dockerfiles
+   docs/
+   data/  outputs/  third_party/  tmp/  .venv/        gitignored
+   pyproject.toml  uv.lock  .python-version  .env.example  .gitignore  .dockerignore
+   Dockerfile  docker-compose.yml  README.md  CLAUDE.md
    ```
+   Python tooling: `uv` for venv and dependencies, `pyproject.toml` only, no `requirements.txt`.
 2. `.gitignore`: `.venv/`, `tmp/`, `data/`, `outputs/`, `third_party/`, `.env`, caches.
 3. Enforce rules with tools, not prose: formatter + linter (`ruff` / `eslint` + `prettier`), type checker (`mypy` / `tsc --strict`), `pre-commit`, commit message lint.
 4. Create a project `CLAUDE.md` under 100 lines, derived from two sources:

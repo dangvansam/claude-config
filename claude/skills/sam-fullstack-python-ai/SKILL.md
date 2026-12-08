@@ -11,20 +11,22 @@ description: Fullstack Python AI — FastAPI + WebSocket + async backend, PyTorc
 ## Project Structure
 ```
 project/
-  backend/
+  src/
     app/
       api/
         routes/
         middlewares/
         dependencies/
         websocket/
-      services/
-      schemas/
-      models/
-        entities/
-        dto/
-      database/
       config/
+        settings.py
+      schemas/
+      services/
+        <domain>/
+        engines/
+      database/
+        entities/
+        repositories/
       utils/
       main.py
     ml/
@@ -42,11 +44,8 @@ project/
         datasets/
         transforms/
         loaders/
-      config/
-      experiments/
-    Dockerfile
-    requirements.txt
-  frontend/
+      utils/
+  web/
     src/
       components/
         ui/
@@ -63,8 +62,22 @@ project/
       main.tsx
     Dockerfile
     package.json
-    tailwind.config.ts
     components.json
+  tests/
+    api/
+    services/
+    ml/
+    fixtures/
+    conftest.py
+  configs/
+  prompts/
+  assets/
+  scripts/
+  docker/
+  docs/
+  pyproject.toml
+  uv.lock
+  Dockerfile
   docker-compose.yml
   docker-compose.prod.yml
   .env.example
@@ -237,7 +250,7 @@ project/
 services:
   backend:     Python FastAPI (CPU routes + async)
   ml-worker:   PyTorch GPU training/inference worker
-  frontend:    React static build served by nginx
+  web:         React static build served by nginx
   db:          PostgreSQL
   redis:       Cache + message broker
   nginx:       Reverse proxy + SSL termination
@@ -265,7 +278,7 @@ services:
 ### Docker Compose
 - GPU access for ml-worker: deploy.resources.reservations.devices
 - Named volumes: model-weights, training-data, postgres-data
-- Custom network isolating frontend from database
+- Custom network isolating web from database
 - Redis for training job queue and real-time pub/sub
 - Health checks with proper intervals on all services
 - .env file for all configuration

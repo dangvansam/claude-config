@@ -7,7 +7,7 @@ description: Python deep learning — PyTorch/TensorFlow, model training, infere
 
 ## Project Structure
 ```
-project/
+src/ml/
   models/
     architectures/
     layers/
@@ -22,9 +22,11 @@ project/
     datasets/
     transforms/
     loaders/
-  config/
   utils/
-  experiments/
+configs/               experiment and model yaml
+scripts/               train.py, evaluate.py, export.py
+tests/ml/
+outputs/               checkpoints, logs, metrics (gitignored)
 ```
 
 ## Model Design
