@@ -10,7 +10,7 @@ Load `sam-ui-design` for the visual system. Every page uses its tokens, themes, 
 ## Demos and Prototypes
 - Start from `sam-ui-design/demo.html`. Keep its tokens, shell, and `ThemeController` unchanged.
 - One self-contained `.html` file: inline `<style>` and `<script>`, no build step, no framework, no CDN scripts.
-- Only external request allowed: the Google Fonts link for Noto Sans and Noto Sans Mono.
+- Only external request allowed: the Google Fonts link for Inter and Geist Mono.
 - Save demos under `docs/demos/` when they document the project, `tmp/` when they are throwaway.
 - Realistic Vietnamese sample data. No lorem ipsum.
 - Charts as inline SVG using `--chart-*` tokens.

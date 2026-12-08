@@ -1,6 +1,6 @@
 ---
 name: sam-ui-design
-description: Visual design system for every UI — neutral palette with one accent, dark and light themes, Noto Sans typography, flat surfaces with single-hue glow accents instead of AI-looking gradients, dense dashboard layout. Use when building, styling, or reviewing any frontend, dashboard, admin UI, landing page, HTML demo, mockup, report page, or prototype.
+description: Visual design system for every UI — neutral palette with one accent, dark and light themes, Inter and Geist Mono typography, flat surfaces with single-hue glow accents instead of AI-looking gradients, dense dashboard layout. Use when building, styling, or reviewing any frontend, dashboard, admin UI, landing page, HTML demo, mockup, report page, or prototype.
 ---
 
 # UI Design System
@@ -41,8 +41,9 @@ The one allowed use of gradient and blur. Kept to a few focal points per screen.
 - Animated entrances on every element. Motion only where it explains a state change.
 
 ## Typography
-- Sans: Noto Sans. Mono: Noto Sans Mono. Both cover Vietnamese diacritics.
-- React: `@fontsource-variable/noto-sans` and `@fontsource-variable/noto-sans-mono`, imported once in `main.tsx`. Static HTML: the Google Fonts link from `demo.html`.
+- Sans: Inter. Mono: Geist Mono. Both cover Vietnamese diacritics.
+- `font-feature-settings: "cv11", "ss01"` on `body`.
+- React: `@fontsource-variable/inter` and `@fontsource-variable/geist-mono`, imported once in `main.tsx`. Static HTML: the Google Fonts link from `demo.html`.
 - Base size 14px. Scale: 11, 12, 13, 14, 16, 18, 20, 24. Dense UI lives on 12 and 14.
 - Weights: 400 body, 500 labels and buttons, 600 titles. No 800 or 900.
 - `letter-spacing: -0.01em` on titles only.
@@ -71,7 +72,7 @@ The one allowed use of gradient and blur. Kept to a few focal points per screen.
 
 ## Components
 - Source order: 1. Shadcn/ui (Radix primitives), 2. a 21st.dev component restyled to these tokens, 3. custom built from Shadcn primitives. Never a second UI kit (MUI, Ant, Chakra, Bootstrap).
-- Anything imported from outside is restyled before use: tokens, Noto fonts, radius, no foreign colors or gradients.
+- Anything imported from outside is restyled before use: tokens, Inter and Geist Mono fonts, radius, no foreign colors or gradients.
 - Buttons: `primary`, `outline`, `secondary`, `ghost`, `destructive`, `glow`. One primary action per view, at most one glow button per screen.
 - Badges for status, always with text, never color alone.
 - Tables: muted 12px header, row hover on `muted` at 50%, mono for numeric columns.
