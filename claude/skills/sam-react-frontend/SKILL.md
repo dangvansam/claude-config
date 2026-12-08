@@ -1,12 +1,11 @@
 ---
-description: React frontend — TypeScript, functional components, hooks, service layers, state management, responsive UI
+name: sam-react-frontend
+description: React frontend — TypeScript, functional components, hooks, service layers, state management, responsive UI. Use when writing, reviewing, refactoring, or scaffolding React or TypeScript frontend code.
 ---
 
 # React / Frontend Style
 
-## Core Rules
-- Zero comments — no inline, block, TODO, FIXME in any file
-- No leading underscores: no `_handleClick`, no `_state`
+## Stack Rules
 - TypeScript strict mode — always
 - Class-based service layers for business logic
 - Functional components with hooks for UI

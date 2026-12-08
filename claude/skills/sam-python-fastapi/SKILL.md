@@ -1,14 +1,9 @@
 ---
-description: Python with FastAPI — async REST APIs, WebSocket, Pydantic models, dependency injection, production-ready services
+name: sam-python-fastapi
+description: Python with FastAPI — async REST APIs, WebSocket, Pydantic models, dependency injection, production-ready services. Use when writing, reviewing, refactoring, or scaffolding Python FastAPI services, REST APIs, or WebSocket backends.
 ---
 
 # Python / FastAPI Style
-
-## Core Rules
-- Zero comments — no inline, block, TODO, FIXME in any file
-- No leading underscores: no `_helper()`, no `_config_value`
-- Class-based, OOP design — always
-- SOLID principles, dependency injection, atomic methods
 
 ## Project Structure
 ```

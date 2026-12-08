@@ -1,12 +1,11 @@
 ---
-description: HTML / CSS / vanilla JS — semantic markup, responsive design, modular CSS, clean vanilla JavaScript
+name: sam-html-css-js
+description: HTML / CSS / vanilla JS — semantic markup, responsive design, modular CSS, clean vanilla JavaScript. Use when writing, reviewing, refactoring, or scaffolding plain HTML, CSS, or vanilla JavaScript.
 ---
 
 # HTML / CSS / JavaScript Style
 
-## Core Rules
-- Zero comments — no HTML comments, no CSS comments, no JS comments
-- No leading underscores in any identifier
+## Stack Rules
 - Semantic HTML, accessible markup
 - Mobile-first responsive design
 - Vanilla JS: class-based, modular

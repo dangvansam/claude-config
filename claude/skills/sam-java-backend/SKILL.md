@@ -1,14 +1,11 @@
 ---
-description: Java backend — Spring Boot, OOP, layered architecture, enterprise patterns, production-grade services
+name: sam-java-backend
+description: Java backend — Spring Boot, OOP, layered architecture, enterprise patterns, production-grade services. Use when writing, reviewing, refactoring, or scaffolding Java or Spring Boot code.
 ---
 
 # Java Style
 
-## Core Rules
-- Zero comments — no inline, block, TODO, FIXME
-- No leading underscores: no `_service`, no `_processData()`
-- Full OOP — always class-based
-- SOLID principles, dependency injection, atomic methods
+## Stack Rules
 - Javadoc only if required by public library API
 
 ## Project Structure

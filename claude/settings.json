@@ -1,4 +1,9 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "includeCoAuthoredBy": false,
   "permissions": {
     "defaultMode": "auto"
   },
@@ -80,12 +85,7 @@
       }
     }
   },
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "includeCoAuthoredBy": false,
-  "outputStyle": "sam-fullstack-python-ai-style",
+  "outputStyle": "sam-style",
   "language": "Vietnamese, English",
   "effortLevel": "high",
   "modelSettings": {
@@ -96,12 +96,12 @@
   "advisorModel": "fable",
   "awaySummaryEnabled": false,
   "tui": "fullscreen",
+  "timeZone": "Asia/Ho_Chi_Minh",
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
   "editorMode": "normal",
   "verbose": false,
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": true,
-  "timeZone": "Asia/Ho_Chi_Minh",
   "initialPermissionMode": "auto"
 }

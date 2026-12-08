@@ -1,17 +1,12 @@
 ---
-description: Fullstack Python AI — FastAPI + WebSocket + async backend, PyTorch GPU training/inference, React + Shadcn + TypeScript frontend, Docker Compose orchestration
+name: sam-fullstack-python-ai
+description: Fullstack Python AI — FastAPI + WebSocket + async backend, PyTorch GPU training/inference, React + Shadcn + TypeScript frontend, Docker Compose orchestration. Use when writing, reviewing, refactoring, or scaffolding a fullstack AI project combining FastAPI backend, PyTorch ML, and React frontend.
 ---
 
 # Fullstack Python AI Style
 
-## Core Rules
-- Zero comments — no inline, block, TODO, FIXME in any file, any language
-- No leading underscores: no `_helper()`, no `_state`, no `_config`
-- Class-based, OOP design — always, everywhere
-- SOLID principles, dependency injection, atomic methods
-- Design for scale, GPU utilization, and production deployment
-
----
+## Stack Rules
+- Efficient GPU utilization, production-ready deployment
 
 ## Project Structure
 ```

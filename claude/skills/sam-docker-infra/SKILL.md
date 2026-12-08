@@ -1,15 +1,15 @@
 ---
-description: Docker / Docker Compose / infrastructure — containerization, multi-stage builds, orchestration, production deployment
+name: sam-docker-infra
+description: Docker / Docker Compose / infrastructure — containerization, multi-stage builds, orchestration, production deployment. Use when writing, reviewing, refactoring, or scaffolding Dockerfiles, docker-compose files, or deployment infrastructure.
 ---
 
 # Docker / Infrastructure Style
 
-## Core Rules
-- Zero comments in Dockerfiles and compose files
+## Stack Rules
 - One service per container — no multi-process containers
 - Multi-stage builds to minimize image size
 - Never hardcode secrets or config — use env vars and .env files
-- Design for horizontal scaling
+- Stateless services, ready for horizontal scaling
 
 ## Dockerfile
 - Use official slim/alpine base images

@@ -1,15 +1,12 @@
 ---
-description: Node.js backend — TypeScript, Express/Fastify, class-based services, REST APIs, WebSocket, production-grade
+name: sam-node-backend
+description: Node.js backend — TypeScript, Express/Fastify, class-based services, REST APIs, WebSocket, production-grade. Use when writing, reviewing, refactoring, or scaffolding Node.js or TypeScript backend code.
 ---
 
 # Node.js / Backend Style
 
-## Core Rules
-- Zero comments — no inline, block, TODO, FIXME
-- No leading underscores: no `_validate()`, no `_dbClient`
+## Stack Rules
 - TypeScript strict mode — always
-- Class-based, OOP design — always
-- SOLID principles, dependency injection, atomic methods
 
 ## Project Structure
 ```

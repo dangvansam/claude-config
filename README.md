@@ -8,8 +8,8 @@ Portable Claude Code user config.
 |---|---|
 | `claude/CLAUDE.md` | Global instructions |
 | `claude/settings.json` | Settings without machine-specific permissions |
-| `claude/output-styles/` | Coding styles `sam-*` |
-| `claude/skills/` | Local skills (symlinks resolved) |
+| `claude/output-styles/` | Output style `sam-style` (universal rules) |
+| `claude/skills/` | Stack rules `sam-*` and local skills (symlinks resolved) |
 | `claude/hooks/` | GitNexus hook |
 
 Excluded: credentials, history, sessions, projects, permission allowlist, account-synced skills.

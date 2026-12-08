@@ -17,10 +17,8 @@ Personal defaults for every project. A project's own CLAUDE.md overrides any rul
 - After a change, run the project's lint, type check, and tests. Report failures with the output, never hide them.
 
 ## Coding Style
-- Follow the active output style. If none matches the stack, apply:
-  - no comments or docstrings, no leading underscores
-  - class-based OOP, SOLID, dependency injection, one method per job
-  - structured logging, never print
+- Universal rules: output style `sam-style`. Stack rules: the matching `sam-*` skill, load it before writing code.
+- If `sam-style` is not active, still apply: no comments or docstrings, no leading underscores, class-based OOP, SOLID, dependency injection, structured logging.
 
 ## Workspace Boundaries
 Keep every artifact inside the repo root. Never write to `/tmp`, `$HOME`, or sibling directories.
@@ -44,7 +42,7 @@ Keep every artifact inside the repo root. Never write to `/tmp`, `$HOME`, or sib
 - Docker: mount `$HF_HOME` as a volume and set `HF_HOME` to the mount path inside the container.
 
 ## New Project Setup
-1. Scaffold the layout before writing code. Use the stack-specific tree from the active output style; otherwise:
+1. Scaffold the layout before writing code. Use the project tree from the matching `sam-*` skill; otherwise:
    ```
    src/  tests/  scripts/  configs/  docs/
    data/  outputs/  third_party/  tmp/  .venv/
@@ -55,14 +53,14 @@ Keep every artifact inside the repo root. Never write to `/tmp`, `$HOME`, or sib
 3. Enforce rules with tools, not prose: formatter + linter (`ruff` / `eslint` + `prettier`), type checker (`mypy` / `tsc --strict`), `pre-commit`, commit message lint.
 4. Create a project `CLAUDE.md` under 100 lines, derived from two sources:
    - the project goal: confirm purpose, scope, and key requirements with the user first
-   - the matching output style: distill only the stack rules that matter for this project, do not copy the whole style
+   - the matching `sam-*` skills: distill only the rules that matter for this project, do not copy whole skills
 5. Project `CLAUDE.md` sections:
    - **Goal**: what the project does, for whom, and what is out of scope
    - **Stack**: languages, frameworks, infra, model/runtime choices
    - **Architecture**: main components and data flow in a few lines
    - **Structure**: top-level directory map with one-line purpose each
    - **Commands**: exact setup, run, test, lint, build, docker commands
-   - **Conventions**: stack-specific rules from the output style that this project relies on
+   - **Conventions**: stack rules from the `sam-*` skills that this project relies on
    - **Gotchas**: constraints, pitfalls, and mistakes Claude repeated here (append as they happen)
 6. Keep the project `CLAUDE.md` current: update Commands, Structure, and Gotchas when they change.
 

@@ -35,7 +35,7 @@ function findGitNexusDir(startDir) {
   let dir = startDir || process.cwd();
   for (let i = 0; i < 5; i++) {
     const candidate = path.join(dir, '.gitnexus');
-    if (fs.existsSync(candidate)) return candidate;
+    if (fs.existsSync(path.join(candidate, 'meta.json'))) return candidate;
     const parent = path.dirname(dir);
     if (parent === dir) break;
     dir = parent;

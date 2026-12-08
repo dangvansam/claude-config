@@ -1,14 +1,9 @@
 ---
-description: Python deep learning — PyTorch/TensorFlow, model training, inference pipelines, experiment tracking, GPU-optimized code
+name: sam-python-deep-learning
+description: Python deep learning — PyTorch/TensorFlow, model training, inference pipelines, experiment tracking, GPU-optimized code. Use when writing, reviewing, refactoring, or scaffolding PyTorch or TensorFlow training, inference, or data pipeline code.
 ---
 
 # Python / Deep Learning Style
-
-## Core Rules
-- Zero comments — no inline, block, TODO, FIXME
-- No leading underscores: no `_forward()`, no `_loss_fn`
-- Class-based, OOP design — always
-- SOLID principles, atomic methods, scalable pipelines
 
 ## Project Structure
 ```

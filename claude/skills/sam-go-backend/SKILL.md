@@ -1,15 +1,13 @@
 ---
-description: Go backend — struct-based OOP, interfaces, clean architecture, high-performance services
+name: sam-go-backend
+description: Go backend — struct-based OOP, interfaces, clean architecture, high-performance services. Use when writing, reviewing, refactoring, or scaffolding Go backend code.
 ---
 
 # Go Style
 
-## Core Rules
-- Zero comments — no inline, block, TODO, FIXME
-- No leading underscores: no `_helper()`, no `_config`
+## Stack Rules
 - Struct-based design with methods — Go's OOP
 - Interfaces for contracts, composition over inheritance
-- SOLID principles, atomic functions, scalable design
 
 ## Project Structure
 ```

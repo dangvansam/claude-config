@@ -1,12 +1,12 @@
 ---
-description: C/C++ — modern C++17/20, RAII, class-based design, performance-first, systems programming
+name: sam-c-cpp
+description: C/C++ — modern C++17/20, RAII, class-based design, performance-first, systems programming. Use when writing, reviewing, refactoring, or scaffolding C or C++ code.
 ---
 
 # C / C++ Style
 
-## Core Rules
-- Zero comments — no inline, block, TODO, FIXME, no Doxygen unless public API
-- No leading underscores: no `_init()`, no `_buffer` (also reserved by standard)
+## Stack Rules
+- No Doxygen unless public API
 - C++: class-based, OOP design — always
 - C: struct + function pointer patterns for OOP-like design
 - RAII, smart pointers, modern C++ idioms
