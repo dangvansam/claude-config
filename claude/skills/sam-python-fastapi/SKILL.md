@@ -73,7 +73,7 @@ deploy/docker/
 src/<package>/
   core/
     settings.py  lifecycle.py  errors.py  logging.py  middlewares.py
-    container.py         composition root: builds db, adapters, services
+    container.py         composition root: builds db, clients, services
   domain/
     enums.py  errors.py  pure business types, no framework imports
   database/
