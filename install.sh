@@ -11,7 +11,12 @@ mkdir -p "$TARGET/output-styles" "$TARGET/skills" "$TARGET/hooks"
 rm -f "$TARGET"/output-styles/sam-*-style.md
 rm -rf "$TARGET"/skills/sam-*
 cp -r "$SOURCE/output-styles/." "$TARGET/output-styles/"
-cp -r "$SOURCE/skills/." "$TARGET/skills/"
+for skill in "$SOURCE"/skills/*; do
+  name="$(basename "$skill")"
+  if [ -L "$TARGET/skills/$name" ]; then echo "Skill kept (symlink): $name"; continue; fi
+  rm -rf "$TARGET/skills/$name"
+  cp -r "$skill" "$TARGET/skills/$name"
+done
 cp -r "$SOURCE/hooks/." "$TARGET/hooks/"
 
 python3 - "$SOURCE/settings.json" "$TARGET/settings.json" <<'PY'
