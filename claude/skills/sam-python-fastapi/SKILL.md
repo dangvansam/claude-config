@@ -17,7 +17,7 @@ Shared rules for all layouts:
 - Group business code by domain in `modules/<domain>/`, not by role. Add a module per domain, never grow a flat `services/` with dozens of files.
 - Every deployable process has `main.py`, `lifecycle.py`, `settings.py`.
 - Clients and engines are created in `lifecycle.py` and injected with `Depends()`. No module-level client instances.
-- External services and model backends live in `clients/<capability>/`: `base.py` (abstract) + implementations + `factory.py`. Same naming in every layout.
+- External services and model backends live in `clients/<capability>/`: one base class in `base.py`, one subclass per implementation. No factory module. Same naming in every layout.
 
 ## A. Single Service
 ```
@@ -29,7 +29,7 @@ src/<package>/
     errors.py            AppError hierarchy and exception handlers
     middlewares.py       request id, process time, access log
     logging.py
-  clients/               <capability>/ with base.py, implementations, factory.py
+  clients/               <capability>/ with base.py and one subclass per implementation
   schemas/
     base.py              BaseRequest, BaseResponse, ErrorResponse
   modules/
@@ -42,7 +42,7 @@ src/<package>/
   api/
     openai/              OpenAI-compatible endpoints when needed
     websocket/
-  main.py                app factory, router registry, /health
+  main.py                Application class: builds FastAPI app, registers routers, /health
 ```
 
 ## B. Multi-Service AI
@@ -54,7 +54,7 @@ src/<package>/
     clients/             HTTP and WebSocket clients to engines
     contracts/           request and response models shared across services
     observability/       metrics, tracing
-    backends/            base.py + factory.py
+    backends/            base.py with base class and subclass registry
   api/                   gateway, CPU only
     main.py  lifecycle.py  settings.py  dependencies.py
     routes/  openai/  websocket/  streaming/
@@ -82,9 +82,9 @@ src/<package>/
     repositories/        one repository per aggregate
   clients/
     <capability>/        storage/, llm/, ocr/, notifier/
-      base.py            abstract interface that services depend on
-      <impl>.py          minio.py, s3.py, openai.py, webhook.py
-      factory.py         picks the implementation from settings
+      base.py            base class: contract, shared logic, subclass registry
+      <impl>.py          MinioStorage(BaseStorage), S3Storage(BaseStorage)
+      __init__.py        imports implementations so they register
   modules/
     <domain>/
       router.py  schemas.py  service.py  dependencies.py
@@ -99,6 +99,47 @@ migrations/
   env.py
   versions/0001_initial_schema.py
 alembic.ini
+```
+
+## Base Classes and Imports
+- Each capability has one base class in `base.py`:
+  - abstract methods define the contract
+  - concrete methods hold shared logic: retries, timeouts, logging, validation
+  - `create(settings)` classmethod picks the registered subclass by `name`
+- Subclasses import only their base. The base never imports subclasses.
+- Services, routes, and tests type against the base class. Only `container.py` or `lifecycle.py` touches concrete classes, through `create()`.
+- Dependencies flow one way: `router -> service -> repository / client base -> core`. Never upward, never between sibling modules. Code two modules share moves down into `core/` or a client.
+- Collaborators arrive through the constructor. Never import another module's instance or call its functions directly.
+- No module-level functions. Stateless helpers are `@staticmethod` or `@classmethod` on a class.
+- An import cycle means a wrong boundary: move the shared part down a layer, do not hide it behind local imports.
+
+```python
+class BaseStorage(ABC):
+    name: ClassVar[str]
+    registry: ClassVar[dict[str, type["BaseStorage"]]] = {}
+
+    def __init_subclass__(cls, **kwargs: Any) -> None:
+        super().__init_subclass__(**kwargs)
+        BaseStorage.registry[cls.name] = cls
+
+    @classmethod
+    def create(cls, settings: Settings) -> "BaseStorage":
+        return cls.registry[settings.storage_backend](settings)
+
+    def __init__(self, settings: Settings) -> None:
+        self.settings = settings
+
+    @abstractmethod
+    async def put(self, key: str, data: bytes) -> str: ...
+
+    async def put_json(self, key: str, payload: dict[str, Any]) -> str:
+        return await self.put(key, json.dumps(payload).encode())
+
+
+class MinioStorage(BaseStorage):
+    name = "minio"
+
+    async def put(self, key: str, data: bytes) -> str: ...
 ```
 
 ## Database
@@ -137,4 +178,4 @@ alembic.ini
 ## Testing
 - pytest, pytest-asyncio, `httpx.AsyncClient` with ASGI transport.
 - `tests/` mirrors `src/<package>/`: `tests/modules/<domain>/`, `tests/fixtures/`, `conftest.py`.
-- Unit tests use fakes implementing `clients/<capability>/base.py`. Integration tests use a real Postgres container.
+- Unit tests use fake subclasses of the client base class. Integration tests use a real Postgres container.

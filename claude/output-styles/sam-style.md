@@ -15,7 +15,10 @@ keep-coding-instructions: true
 - No leading underscores in any identifier.
 - Clear simple English names, idiomatic casing per language.
 - Class-based OOP, composition over inheritance, dependency injection.
-- SOLID. One method, one job. Abstract classes or interfaces for contracts.
+- SOLID. One method, one job.
+- Base class per capability: contract, shared logic, and subclass selection in one place. No separate factory module.
+- No module-level functions: stateless helpers are static or class methods.
+- One-way dependencies, collaborators injected through the constructor. No cross imports between sibling modules, no import cycles.
 - Structured logger with short contextual messages. Never print, console.log, fmt.Println, System.out.
 
 ## Design
