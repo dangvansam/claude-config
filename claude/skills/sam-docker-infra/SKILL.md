@@ -27,22 +27,18 @@ deploy/docker/                multi-service projects
 - Makefile wraps compose: `make infra`, `make app`, `make down`, `make migrate`.
 
 ## Dockerfile
-- Use official slim/alpine base images
-- Multi-stage builds: build stage → production stage
-- Order layers by change frequency (least changing first)
-- Copy dependency files before source code for better caching
-- Use specific version tags, never `latest`
-- Run as non-root user in production
-- Use HEALTHCHECK instruction
-- Minimize layer count — combine related RUN commands with &&
+- Base images: `python:<version>-slim` for CPU services, `nvidia/cuda` runtime for GPU services. No alpine for Python.
+- Pin exact tags, never `latest`. Python version matches `.python-version`.
+- Multi-stage: build stage installs dependencies, final stage copies the venv and source.
+- Dependencies with uv: copy `pyproject.toml` and `uv.lock` first, run `uv sync --frozen --no-dev` with a cache mount, then copy source.
+- Non-root user. `HEALTHCHECK` on `/health`.
+- Model weights are never baked into the image. Mount `$HF_HOME`.
 
 ## Docker Compose
-- One compose file per environment: docker-compose.yml, docker-compose.prod.yml
-- Use override files: docker-compose.override.yml for local dev
-- Named volumes for persistent data
-- Custom networks to isolate service groups
-- Depends_on with condition: service_healthy
-- Resource limits (memory, CPU) for production
+- One `docker-compose.yml` with profiles. Add `docker-compose.override.yml` only for local dev bind mounts and hot reload.
+- Named volumes for persistent data. `depends_on` with `condition: service_healthy`.
+- Health check, restart policy, and resource limits on every service.
+- Expose only the ports the host needs. Services talk over the compose network by service name.
 
 ## Environment and Config
 - Use .env file for compose variable substitution
@@ -50,33 +46,15 @@ deploy/docker/                multi-service projects
 - Use Docker secrets or external secret manager for sensitive data
 - Config hierarchy: defaults in image → env vars → mounted config files
 
-## Networking
-- Custom bridge networks per service group
-- Expose only necessary ports to host
-- Use service names for internal DNS resolution
-- Reverse proxy (nginx, traefik) for external access
-
 ## Logging
-- Use JSON logging driver
-- Centralize logs with ELK, Loki, or cloud logging
-- Never write logs to container filesystem
-- Include service name and version in log context
+- Services log JSON to stdout. Never write logs to the container filesystem.
+- Include service name and version in log context.
 
-## Image Management
-- Tag images with git SHA and semantic version
-- Use .dockerignore to exclude unnecessary files
-- Scan images for vulnerabilities (trivy, snyk)
-- Keep images under 200MB when possible
+## Images
+- Tag with git SHA and semantic version.
+- `.dockerignore` excludes `.venv/`, `data/`, `outputs/`, `tmp/`, `third_party/`, `.git/`.
 
 ## Production
-- Use restart: unless-stopped or always
-- Health checks with proper intervals and retries
-- Graceful shutdown handling in applications
-- Rolling updates with deploy config
-- Backup strategy for volumes
-
-## Development
-- Use bind mounts for live code reloading
-- Hot reload support in dev containers
-- Use docker compose watch for file sync
-- Separate dev dependencies from production image
+- Graceful shutdown: services handle SIGTERM and finish in-flight work.
+- Backup plan for every named volume holding state.
+- Secrets from env or a secret manager, never in compose files or images.

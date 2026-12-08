@@ -1,87 +1,71 @@
 ---
 name: sam-react-frontend
-description: React frontend — TypeScript, functional components, hooks, service layers, state management, responsive UI. Use when writing, reviewing, refactoring, or scaffolding React or TypeScript frontend code.
+description: React frontend — TypeScript strict, Shadcn/ui and Tailwind, functional components, hooks, class-based services, Zustand and TanStack Query. Use when writing, reviewing, refactoring, or scaffolding React or TypeScript frontend code, dashboards, or admin UIs.
 ---
 
 # React / Frontend Style
 
-## Stack Rules
-- TypeScript strict mode — always
-- Class-based service layers for business logic
-- Functional components with hooks for UI
-
 ## Project Structure
 ```
-src/
-  components/
-    common/
-    layouts/
-    pages/
-  hooks/
-  services/
-  store/
-  types/
-  utils/
-  api/
-  assets/
-  styles/
-  App.tsx
-  main.tsx
+web/
+  src/
+    components/
+      ui/              Shadcn components, generated, not hand-edited
+      common/
+      layouts/
+      pages/
+    hooks/
+    services/          class-based API and WebSocket services
+    store/             Zustand stores
+    types/             API contracts matching backend schemas
+    lib/               utils.ts with cn()
+    App.tsx
+    main.tsx
+  components.json
+  package.json
+  Dockerfile
 ```
 
 ## Components
-- Functional components with hooks
-- One component per file, file name matches component name
-- PascalCase for component names and files
-- Props defined as TypeScript interface, named `{ComponentName}Props`
-- Destructure props in function signature
-- Keep components small — extract sub-components early
-- Separate container (logic) and presentational (UI) components
+- Functional components with hooks. One component per file, PascalCase file and name.
+- Props as a TypeScript interface named `{ComponentName}Props`, destructured in the signature.
+- Small components. Container components hold logic, presentational components render.
+- Shadcn/ui for every base element. Never rebuild what Shadcn provides.
+- Compose from primitives: Dialog, Sheet, Table, Form, Card.
+- Forms: Shadcn Form with react-hook-form and zod.
 
 ## Hooks
-- Custom hooks for reusable logic: `useAuth`, `useApi`, `useDebounce`
-- One hook per file in hooks/ directory
-- Hooks handle state and side effects, not UI rendering
-- Return typed objects, not arrays, for clarity
+- One custom hook per file in `hooks/`. Hooks own state and effects, never markup.
+- Return typed objects, not arrays.
+- `useWebSocket` handles connect, reconnect, typed messages, and connection state.
 
 ## Services
-- Class-based services for all business logic and API calls
-- One service class per domain: `AuthService`, `UserService`
-- Services are singleton instances exported from their files
-- Use axios or fetch wrapper class for HTTP — never raw fetch in components
+- Class-based services for all API calls and business logic, one per domain.
+- One HTTP client class wrapping axios with interceptors and typed generics. Never raw fetch in components.
+- WebSocket service class owns the connection lifecycle.
+- Base URLs from environment variables.
 
-## State Management
-- Use Zustand or Redux Toolkit for global state
-- Local state with useState for component-scoped data
-- Server state with React Query / TanStack Query
-- Never duplicate server state into global store
-
-## Styling
-- CSS Modules or Tailwind CSS — no global CSS leaking
-- Responsive design with mobile-first approach
-- Use design tokens / CSS variables for theming
-- BEM naming if using plain CSS modules
+## State
+- TanStack Query for server state.
+- Zustand for global client state: auth, theme, notifications.
+- `useState` for component-local state.
+- Never copy server state into a store.
 
 ## TypeScript
-- Strict mode, no `any` type — ever
-- Define interfaces for all data shapes in types/ directory
-- Use generics for reusable utility types
-- Enum or union types for fixed value sets
+- Strict mode. No `any`.
+- Types in `types/` mirror backend Pydantic schemas.
+- Union types for fixed value sets.
 
-## API Layer
-- Centralized API client class with interceptors
-- Type-safe request/response with generics
-- Error handling at API layer, not in components
-- Use environment variables for base URLs
+## Styling
+- Tailwind through the Shadcn config. Theme with CSS variables in `globals.css`.
+- `cn()` for conditional classes, never string concatenation.
+- Mobile-first breakpoints.
 
 ## Performance
-- React.memo for expensive pure components
-- useMemo and useCallback only when profiling shows need
-- Lazy loading with React.lazy and Suspense for routes
-- Virtual scrolling for long lists
+- Lazy load routes with `React.lazy` and `Suspense`.
+- `useMemo`, `useCallback`, `React.memo` only after profiling.
+- Virtualize long lists.
 
 ## Testing
-- React Testing Library for component tests
-- Mock services, not components
-- Test user interactions, not implementation details
-- Cypress or Playwright for E2E tests
+- React Testing Library for components. Test user behavior, mock services.
+- Playwright for end to end flows.

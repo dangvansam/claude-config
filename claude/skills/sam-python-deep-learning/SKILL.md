@@ -1,6 +1,6 @@
 ---
 name: sam-python-deep-learning
-description: Python deep learning — PyTorch/TensorFlow, model training, inference pipelines, experiment tracking, GPU-optimized code. Use when writing, reviewing, refactoring, or scaffolding PyTorch or TensorFlow training, inference, or data pipeline code.
+description: PyTorch deep learning — model classes, training loops, data pipelines, inference predictors, GPU management, experiment tracking. Use when writing, reviewing, refactoring, or scaffolding model training, fine-tuning, evaluation, inference, or data pipeline code.
 ---
 
 # Python / Deep Learning Style
@@ -22,7 +22,7 @@ src/<package>/ml/
     datasets/
     transforms/
     loaders/
-  utils/
+  device.py              DeviceManager
 configs/
   train.yaml             default run
   model/  data/  trainer/
@@ -36,52 +36,46 @@ outputs/<run>/           checkpoints, logs, metrics per run, gitignored
 tests/ml/
 ```
 
-## Model Design
-- One model class per file
-- Inherit from nn.Module (PyTorch) or tf.keras.Model
-- Keep forward() clean — delegate complex blocks to separate layer classes
-- Use config dataclass or Pydantic model for hyperparameters
-- Separate model definition from training logic completely
+## Models
+- One `nn.Module` class per file. `forward()` stays short, blocks live in layer classes.
+- Hyperparameters in a Pydantic config class, never as loose arguments.
+- Model definition knows nothing about training, data loading, or logging.
+- Pretrained weights load from `$HF_HOME`. Never download into the repo.
 
-## Training Pipeline
-- Trainer class that owns the training loop
-- Callback system for logging, checkpointing, early stopping
-- Config-driven: learning rate, batch size, epochs from config file
-- Use mixed precision training (AMP) by default for GPU
-- Gradient accumulation support for large models
+## Training
+- `Trainer` class owns the loop. Callbacks for logging, checkpointing, early stopping.
+- Everything tunable comes from config: learning rate, batch size, epochs, devices.
+- Mixed precision with `torch.amp.autocast` and `GradScaler` by default on GPU.
+- Gradient accumulation, resume from checkpoint, deterministic seeding.
+- Multi-GPU with `DistributedDataParallel` or `accelerate`, not `DataParallel`.
 
-## Data Pipeline
-- Custom Dataset class per data source
-- Transform classes — composable, reusable
-- DataLoader with proper num_workers and pin_memory
-- Separate train/val/test split logic into its own class
+## Data
+- One `Dataset` class per source. Transforms are composable classes.
+- `DataLoader` with `num_workers`, `pin_memory=True`, `persistent_workers=True`.
+- Split logic in its own class, with a fixed seed and saved split manifests.
+- Cache preprocessed features under `data/processed/`.
 
 ## Inference
-- Predictor class that loads model and runs inference
-- Batch inference support with configurable batch size
-- Pre/post processing as separate classes
-- Model versioning — load by version tag or path
+- `Predictor` class: loads the model once, owns the device, exposes `predict` and `predict_batch`.
+- `model.eval()` and `torch.inference_mode()` on every inference path.
+- Pre and post processing as separate classes.
+- Load by version tag or path. `torch.compile` only after measuring a gain.
+- Served behind FastAPI: call through `asyncio.to_thread` or a batching queue, never inside the event loop.
+
+## GPU
+- `DeviceManager` class is the only place that touches `torch.cuda`: detect, select, report memory.
+- Log GPU memory at start, peak, and end of a run.
+- CPU fallback must work for tests.
+- Free memory between runs: delete references, then `torch.cuda.empty_cache()`.
 
 ## Experiment Tracking
-- Use MLflow, W&B, or Opik for experiment tracking
-- Log all hyperparameters, metrics, and artifacts
-- Reproducibility: seed everything, log git hash and config
+- MLflow, W&B, or Opik.
+- Log full config, metrics, artifacts, git hash, and seed for every run.
 
 ## Logging
-- `from loguru import logger` — never print()
-- Log training progress: epoch, loss, metrics
-- Log GPU memory usage at key points
-- Short messages: `logger.info("Epoch 5 loss=0.023")`
-
-## Performance
-- Profile before optimizing
-- Use torch.compile or tf.function for production
-- DataLoader prefetching and async data loading
-- Model parallelism for large models
-- Cache preprocessed data when possible
+- `loguru`, never print. `logger.info("Epoch done epoch={} loss={:.4f}", epoch, loss)`.
 
 ## Testing
-- Test model forward pass with dummy input
-- Test data pipeline end-to-end
-- Test inference predictor with known input/output pairs
-- Use small model configs for fast test runs
+- Forward pass with dummy input on CPU using a tiny config.
+- Data pipeline end to end on a few fixture samples.
+- Predictor against known input and output pairs.

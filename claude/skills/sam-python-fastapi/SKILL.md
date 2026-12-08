@@ -16,7 +16,7 @@ Shared rules for all layouts:
 - Code lives in `src/<package>/` and is installed with `uv sync`. Import as `from <package>.x import y`. Never `sys.path.append`, never `from src.x`.
 - Group business code by domain in `modules/<domain>/`, not by role. Add a module per domain, never grow a flat `services/` with dozens of files.
 - Every deployable process has `main.py`, `lifecycle.py`, `settings.py`.
-- Clients and engines are created in `lifecycle.py` and injected with `Depends()`. No module-level client instances.
+- Clients and engines are created in `lifecycle.py`, stored on `app.state`, and injected with `Depends()`. No module-level client instances.
 - External services and model backends live in `clients/<capability>/`: one base class in `base.py`, one subclass per implementation. No factory module. Same naming in every layout.
 
 ## A. Single Service
@@ -110,7 +110,7 @@ alembic.ini
 - Services, routes, and tests type against the base class. Only `container.py` or `lifecycle.py` touches concrete classes, through `create()`.
 - Dependencies flow one way: `router -> service -> repository / client base -> core`. Never upward, never between sibling modules. Code two modules share moves down into `core/` or a client.
 - Collaborators arrive through the constructor. Never import another module's instance or call its functions directly.
-- No module-level functions. Stateless helpers are `@staticmethod` or `@classmethod` on a class.
+- No module-level functions. Stateless helpers are `@staticmethod` or `@classmethod` on a class. Route handlers and `Depends` providers are the only functions: each one resolves a service and calls one method.
 - An import cycle means a wrong boundary: move the shared part down a layer, do not hide it behind local imports.
 
 ```python
