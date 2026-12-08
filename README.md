@@ -45,11 +45,3 @@ Pull on other machines:
 ```bash
 git pull && bash install.sh
 ```
-
-## UI preview
-
-Rendered from `claude/skills/sam-frontend/demo.html`.
-
-| Dark | Light | Mobile |
-|---|---|---|
-| ![dark](docs/ui-dark.png) | ![light](docs/ui-light.png) | ![mobile](docs/ui-mobile.png) |
