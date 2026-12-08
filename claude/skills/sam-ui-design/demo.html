@@ -39,7 +39,12 @@
   --chart-3: 202 40% 34%;
   --chart-4: 44 90% 56%;
   --chart-5: 32 86% 53%;
+  --glow: 142 71% 45%;
+  --glow-from: 142 69% 58%;
+  --glow-to: 142 72% 36%;
+  --glow-foreground: 144 80% 8%;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.12);
+  --shadow-glow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.15), 0 10px 36px -8px hsl(var(--glow) / 0.65);
   --font-sans: "Noto Sans Variable", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Noto Sans Mono Variable", "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -83,17 +88,17 @@ body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foregroun
 .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
 .header { flex-shrink: 0; border-bottom: 1px solid hsl(var(--border)); }
 .header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; max-width: 1760px; margin: 0 auto; padding: 8px 16px; }
-.header__group { display: flex; align-items: center; gap: 24px; }
+.header__group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-width: 0; }
 .brand { display: flex; flex-direction: column; line-height: 1.25; }
 .brand__title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
 .brand__subtitle { font-size: 12px; color: hsl(var(--muted-foreground)); }
-.nav { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid hsl(var(--border)); border-radius: 9999px; background: hsl(var(--muted) / 0.6); }
-.nav__link { padding: 6px 12px; border-radius: 9999px; font-size: 14px; font-weight: 500; color: hsl(var(--muted-foreground)); text-decoration: none; transition: color 150ms; }
+.nav { display: flex; align-items: center; gap: 4px; max-width: 100%; overflow-x: auto; padding: 4px; border: 1px solid hsl(var(--border)); border-radius: 9999px; background: hsl(var(--muted) / 0.6); }
+.nav__link { flex-shrink: 0; padding: 6px 12px; border-radius: 9999px; font-size: 14px; font-weight: 500; color: hsl(var(--muted-foreground)); text-decoration: none; transition: color 150ms; }
 .nav__link:hover { color: hsl(var(--foreground)); }
 .nav__link--active { background: hsl(var(--card)); color: hsl(var(--foreground)); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
 .main { flex: 1; min-height: 0; overflow: auto; }
-.main__inner { max-width: 1760px; margin: 0 auto; padding: 12px 16px; display: grid; gap: 12px; }
-.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.main__inner { max-width: 1760px; margin: 0 auto; padding: 12px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
 .card { border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--card)); color: hsl(var(--card-foreground)); box-shadow: var(--shadow-card); }
 .card__header { padding: 16px; }
 .card__title { font-weight: 600; letter-spacing: -0.01em; line-height: 1; }
@@ -107,13 +112,21 @@ body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foregroun
 .button--outline { border-color: hsl(var(--input)); background: hsl(var(--background)); color: hsl(var(--foreground)); }
 .button--outline:hover { background: hsl(var(--accent)); }
 .button--icon { width: 36px; padding: 0; border-radius: 9999px; }
+.button--glow { height: 40px; padding: 0 20px; border-radius: 9999px; background: linear-gradient(to bottom, hsl(var(--glow-from)), hsl(var(--glow-to))); color: hsl(var(--glow-foreground)); font-weight: 600; box-shadow: var(--shadow-glow), 0 0 0 4px hsl(var(--glow) / 0.15); transition: box-shadow 150ms, transform 150ms; }
+.button--glow:hover { box-shadow: var(--shadow-glow), 0 0 0 8px hsl(var(--glow) / 0.2); }
+.button--glow:active { transform: scale(0.98); }
+.glow-tile { display: inline-flex; padding: 6px; border-radius: 1rem; background: hsl(var(--glow) / 0.15); box-shadow: 0 0 0 1px hsl(var(--glow) / 0.1); }
+.glow-tile__face { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 0.75rem; background: linear-gradient(to bottom, hsl(var(--glow-from)), hsl(var(--glow-to))); color: hsl(var(--glow-foreground)); box-shadow: var(--shadow-glow); }
+.brand-row { display: flex; align-items: center; gap: 10px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 4px 48px; }
 .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .badge--success { background: hsl(var(--success) / 0.15); color: hsl(var(--success)); }
 .badge--warning { background: hsl(var(--warning) / 0.15); color: hsl(var(--warning)); }
 .badge--danger { background: hsl(var(--danger) / 0.15); color: hsl(var(--danger)); }
 .badge--info { background: hsl(var(--info) / 0.15); color: hsl(var(--info)); }
 .badge--neutral { background: hsl(var(--foreground) / 0.07); color: hsl(var(--foreground) / 0.8); }
-.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table-scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
 .table th { padding: 8px 16px; text-align: left; font-size: 12px; font-weight: 500; color: hsl(var(--muted-foreground)); border-bottom: 1px solid hsl(var(--border)); }
 .table td { padding: 10px 16px; border-bottom: 1px solid hsl(var(--border)); }
 .table tr:last-child td { border-bottom: 0; }
@@ -129,9 +142,12 @@ body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foregroun
   <header class="header">
     <div class="header__inner">
       <div class="header__group">
-        <div class="brand">
-          <span class="brand__title">Tên sản phẩm</span>
-          <span class="brand__subtitle">Mô tả ngắn một dòng</span>
+        <div class="brand-row">
+          <span class="glow-tile" aria-hidden="true"><span class="glow-tile__face"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg></span></span>
+          <div class="brand">
+            <span class="brand__title">Tên sản phẩm</span>
+            <span class="brand__subtitle">Mô tả ngắn một dòng</span>
+          </div>
         </div>
         <nav class="nav" aria-label="Điều hướng chính">
           <a class="nav__link nav__link--active" href="#">Tổng quan</a>
@@ -154,16 +170,20 @@ body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foregroun
       </section>
       <section class="card">
         <div class="card__header"><div class="card__title">Hồ sơ gần đây</div></div>
-        <table class="table">
+        <div class="table-scroll"><table class="table">
           <thead><tr><th>Mã</th><th>Khách hàng</th><th>Trạng thái</th><th>Số tiền</th></tr></thead>
           <tbody>
             <tr><td class="mono">TR-000128</td><td>Công ty An Phát</td><td><span class="badge badge--success">Đạt</span></td><td class="mono">12.500,00</td></tr>
             <tr><td class="mono">TR-000127</td><td>Nguyễn Văn Bình</td><td><span class="badge badge--warning">Chờ duyệt</span></td><td class="mono">3.200,00</td></tr>
             <tr><td class="mono">TR-000126</td><td>Công ty Hoà Bình</td><td><span class="badge badge--danger">Từ chối</span></td><td class="mono">48.000,00</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </section>
-      <div><button class="button button--primary" type="button">Hành động chính</button></div>
+      <div class="actions">
+        <button class="button button--glow" type="button">Bắt đầu xử lý</button>
+        <button class="button button--primary" type="button">Hành động chính</button>
+        <button class="button button--outline" type="button">Hành động phụ</button>
+      </div>
     </div>
   </main>
 </div>

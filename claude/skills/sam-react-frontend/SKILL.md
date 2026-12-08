@@ -64,7 +64,7 @@ web/
 - Fonts: import `@fontsource-variable/noto-sans` and `@fontsource-variable/noto-sans-mono` in `main.tsx`, set `fontFamily.sans` and `fontFamily.mono` in the Tailwind config.
 - `cn()` for conditional classes, never string concatenation.
 - Variants with `class-variance-authority`. Status variants use `bg-<color>-500/15 text-<color>-800 dark:text-<color>-300`.
-- No `bg-gradient-*`, no `backdrop-blur`, no arbitrary hex colors.
+- Gradient and blur only in the glow components from `sam-ui-design`: `GlowTile`, the `glow` button variant, accent rails, overlay blur. No multi-hue gradients, no arbitrary hex colors.
 
 ## Theme
 - `store/theme.ts`: Zustand store with `persist`, key `theme`, `mode: "dark" | "light"`, default `dark`, `toggle()`.
