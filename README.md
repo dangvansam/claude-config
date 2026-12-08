@@ -48,7 +48,7 @@ git pull && bash install.sh
 
 ## UI preview
 
-Rendered from `claude/skills/sam-ui-design/demo.html`.
+Rendered from `claude/skills/sam-frontend/demo.html`.
 
 | Dark | Light | Mobile |
 |---|---|---|

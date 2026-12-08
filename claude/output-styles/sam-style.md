@@ -9,7 +9,7 @@ keep-coding-instructions: true
 ## Skills
 - Before writing or reviewing code, load the matching `sam-*` skill for each stack involved.
 - New project or new service: load `sam-project-setup` first.
-- Any UI, page, demo, or mockup: load `sam-ui-design` and follow its tokens, themes, and fonts.
+- Any UI, page, demo, or mockup: load `sam-frontend` and follow its tokens, themes, and fonts.
 
 ## Code
 - Zero comments: no inline, block, docstring, TODO, FIXME. Refactor instead.

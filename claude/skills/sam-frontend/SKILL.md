@@ -1,11 +1,17 @@
 ---
-name: sam-ui-design
-description: Visual design system for every UI — neutral palette with one accent, dark and light themes, Inter and Geist Mono typography, flat surfaces with single-hue glow accents instead of AI-looking gradients, dense dashboard layout. Use when building, styling, or reviewing any frontend, dashboard, admin UI, landing page, HTML demo, mockup, report page, or prototype.
+name: sam-frontend
+description: All frontend and UI work — the visual design system (neutral palette with one accent, dark and light themes, Inter and Geist Mono, single-hue glow accents instead of AI-looking gradients, dense dashboard layout), React with TypeScript, Shadcn/ui, Tailwind, Zustand and TanStack Query, and plain HTML, CSS, vanilla JS demos. Use when building, styling, or reviewing any frontend, React or TypeScript UI code, dashboard, admin UI, landing page, static HTML page, single-file demo, mockup, report page, or prototype.
 ---
 
-# UI Design System
+# Frontend Style
 
 One look for every interface: React apps, static pages, demos. Derived from the international-transfer frontend.
+
+- Part 1, Design System: applies to everything.
+- Part 2, React: apps under `web/`.
+- Part 3, HTML: demos, mockups, static pages.
+
+# Part 1. Design System
 
 ## Files
 - `tokens.css`: color, radius, shadow, and font tokens for light and dark. Copy as-is, change only `--primary`, `--ring`, and the `--glow*` tokens to the project accent.
@@ -118,3 +124,122 @@ These tokens and rules override any aesthetic direction another skill suggests.
 - Contrast at least 4.5:1 in both themes.
 - Honor `prefers-reduced-motion`.
 - Labels on inputs, `aria-label` on icon buttons, `role="status"` on live indicators.
+
+# Part 2. React
+
+## Project Structure
+```
+web/
+  src/
+    components/
+      ui/              Shadcn components, generated, not hand-edited
+      common/
+      layouts/
+      pages/
+    hooks/
+    services/          class-based API and WebSocket services
+    store/             Zustand stores
+    types/             API contracts matching backend schemas
+    lib/               utils.ts with cn()
+    App.tsx
+    main.tsx
+  components.json
+  package.json
+  Dockerfile
+```
+
+## Components
+- Functional components with hooks. One component per file, PascalCase file and name.
+- Props as a TypeScript interface named `{ComponentName}Props`, destructured in the signature.
+- Small components. Container components hold logic, presentational components render.
+- Shadcn/ui for every base element. Never rebuild what Shadcn provides.
+- Compose from primitives: Dialog, Sheet, Table, Form, Card.
+- Forms: Shadcn Form with react-hook-form and zod.
+
+## Hooks
+- One custom hook per file in `hooks/`. Hooks own state and effects, never markup.
+- Return typed objects, not arrays.
+- `useWebSocket` handles connect, reconnect, typed messages, and connection state.
+
+## Services
+- Class-based services for all API calls and business logic, one per domain.
+- One HTTP client class wrapping axios with interceptors and typed generics. Never raw fetch in components.
+- WebSocket service class owns the connection lifecycle.
+- Base URLs from environment variables.
+
+## State
+- TanStack Query for server state.
+- Zustand for global client state: auth, theme, notifications.
+- `useState` for component-local state.
+- Never copy server state into a store.
+
+## TypeScript
+- Strict mode. No `any`.
+- Types in `types/` mirror backend Pydantic schemas.
+- Union types for fixed value sets.
+
+## Styling
+- Tailwind through the Shadcn config, `new-york` style, `darkMode: ["class"]`.
+- `globals.css` holds the tokens from `tokens.css`. Tailwind colors map to `hsl(var(--token))`.
+- Fonts: import `@fontsource-variable/inter` and `@fontsource-variable/geist-mono` in `main.tsx`, set `fontFamily.sans` and `fontFamily.mono` in the Tailwind config.
+- `cn()` for conditional classes, never string concatenation.
+- Variants with `class-variance-authority`. Status variants use `bg-<color>-500/15 text-<color>-800 dark:text-<color>-300`.
+- Gradient and blur only in the glow components of the design system: `GlowTile`, the `glow` button variant, accent rails, overlay blur. No multi-hue gradients, no arbitrary hex colors.
+
+## Theme
+- `store/theme.ts`: Zustand store with `persist`, key `theme`, `mode: "dark" | "light"`, default `dark`, `toggle()`.
+- `hooks/useThemeClass.ts`: toggles the `dark` class and `colorScheme` on `document.documentElement`. Called once in `App.tsx`.
+- Theme toggle button in the layout header with sun and moon icons from lucide.
+
+## Performance
+- Lazy load routes with `React.lazy` and `Suspense`.
+- `useMemo`, `useCallback`, `React.memo` only after profiling.
+- Virtualize long lists.
+
+## Testing
+- React Testing Library for components. Test user behavior, mock services.
+- Playwright for end to end flows.
+
+# Part 3. HTML, CSS, Vanilla JS
+
+## Demos and Prototypes
+- Start from `demo.html`. Keep its tokens, shell, and `ThemeController` unchanged.
+- One self-contained `.html` file: inline `<style>` and `<script>`, no build step, no framework, no CDN scripts.
+- Only external request allowed: the Google Fonts link for Inter and Geist Mono.
+- Save demos under `docs/demos/` when they document the project, `tmp/` when they are throwaway.
+- Realistic Vietnamese sample data. No lorem ipsum.
+- Charts as inline SVG using `--chart-*` tokens.
+- Open the page in both themes and at 360px width before handing it over.
+
+## HTML
+- Semantic tags: header, nav, main, section, article, aside, footer. Heading levels in order.
+- `data-action` attributes as JS hooks. No inline styles, no inline event handlers.
+- Forms: `label` bound with `for`, correct input types, `required` where needed.
+- No wrapper divs without a layout purpose.
+
+## CSS
+- Colors, radius, shadow, and fonts only through the design tokens. No literals in component rules.
+- BEM naming: `block__element--modifier`.
+- Mobile-first: base rules for small screens, `min-width` media queries upward.
+- Flexbox and grid for layout. Type sizes in px from the type scale.
+- Low specificity: single class selectors, no `!important` outside the reduced-motion rule, no deep nesting.
+
+## JavaScript
+- One controller class per behavior, constructed with its dependencies, started at the bottom of the script.
+- No free functions. `const` by default, never `var`. async/await, never raw callbacks.
+- Event delegation on a parent with `closest('[data-action="..."]')`.
+- HTTP through one client class wrapping `fetch`.
+- `CustomEvent` for communication between controllers.
+- Cache element references. `requestAnimationFrame` for animation, debounce scroll and resize handlers.
+
+## Multi-Page Sites
+Single demos stay in one file. Static sites with several pages split into:
+```
+index.html
+assets/
+  css/        tokens.css, base.css, components/, layouts/
+  js/         app.js, components/, services/
+  images/
+```
+- ES modules with `import` and `export`, one class per file.
+- Images with `loading="lazy"`, scripts with `defer`.
