@@ -1,9 +1,20 @@
 ---
 name: sam-html-css-js
-description: HTML / CSS / vanilla JS — semantic markup, responsive design, modular CSS, clean vanilla JavaScript. Use when writing, reviewing, refactoring, or scaffolding plain HTML, CSS, or vanilla JavaScript.
+description: Plain HTML, CSS, and vanilla JS — self-contained demos, mockups, report pages, and prototypes with semantic markup, token-based CSS, and class-based JavaScript. Use when writing, reviewing, or scaffolding static HTML pages, single-file demos, or vanilla JavaScript.
 ---
 
 # HTML / CSS / JavaScript Style
+
+Load `sam-ui-design` for the visual system. Every page uses its tokens, themes, and fonts.
+
+## Demos and Prototypes
+- Start from `sam-ui-design/demo.html`. Keep its tokens, shell, and `ThemeController` unchanged.
+- One self-contained `.html` file: inline `<style>` and `<script>`, no build step, no framework, no CDN scripts.
+- Only external request allowed: the Google Fonts link for Noto Sans and Noto Sans Mono.
+- Save demos under `docs/demos/` when they document the project, `tmp/` when they are throwaway.
+- Realistic Vietnamese sample data. No lorem ipsum.
+- Charts as inline SVG using `--chart-*` tokens.
+- Open the page in both themes and at 360px width before handing it over.
 
 ## Stack Rules
 - Semantic HTML, accessible markup
@@ -21,9 +32,8 @@ description: HTML / CSS / vanilla JS — semantic markup, responsive design, mod
 
 ## CSS
 - Mobile-first: write base styles for mobile, add media queries for larger screens
-- Use CSS custom properties (variables) for theming and reusable values
+- Colors, radius, shadow, and fonts only through the `sam-ui-design` tokens. No literals in component rules.
 - BEM naming: `block__element--modifier`
-- CSS Modules or scoped styles when using build tools
 - Use flexbox and grid — no floats for layout
 - Use rem for font sizes, em for component spacing
 - Use clamp() for fluid typography
@@ -40,9 +50,11 @@ description: HTML / CSS / vanilla JS — semantic markup, responsive design, mod
 - Use destructuring for objects and arrays
 - Event delegation on parent elements, not individual items
 - Use fetch API with a wrapper class for HTTP calls
+- One controller class per behavior, constructed with its dependencies, started at the bottom of the script
 - Use CustomEvent for component communication
 
 ## File Structure
+For multi-page static sites. Single demos stay in one file.
 ```
 assets/
   css/

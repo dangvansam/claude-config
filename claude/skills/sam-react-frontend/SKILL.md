@@ -5,6 +5,8 @@ description: React frontend — TypeScript strict, Shadcn/ui and Tailwind, funct
 
 # React / Frontend Style
 
+Load `sam-ui-design` for the visual system: tokens, themes, typography, and what to avoid.
+
 ## Project Structure
 ```
 web/
@@ -57,9 +59,17 @@ web/
 - Union types for fixed value sets.
 
 ## Styling
-- Tailwind through the Shadcn config. Theme with CSS variables in `globals.css`.
+- Tailwind through the Shadcn config, `new-york` style, `darkMode: ["class"]`.
+- `globals.css` holds the tokens from `sam-ui-design/tokens.css`. Tailwind colors map to `hsl(var(--token))`.
+- Fonts: import `@fontsource-variable/noto-sans` and `@fontsource-variable/noto-sans-mono` in `main.tsx`, set `fontFamily.sans` and `fontFamily.mono` in the Tailwind config.
 - `cn()` for conditional classes, never string concatenation.
-- Mobile-first breakpoints.
+- Variants with `class-variance-authority`. Status variants use `bg-<color>-500/15 text-<color>-800 dark:text-<color>-300`.
+- No `bg-gradient-*`, no `backdrop-blur`, no arbitrary hex colors.
+
+## Theme
+- `store/theme.ts`: Zustand store with `persist`, key `theme`, `mode: "dark" | "light"`, default `dark`, `toggle()`.
+- `hooks/useThemeClass.ts`: toggles the `dark` class and `colorScheme` on `document.documentElement`. Called once in `App.tsx`.
+- Theme toggle button in the layout header with sun and moon icons from lucide.
 
 ## Performance
 - Lazy load routes with `React.lazy` and `Suspense`.

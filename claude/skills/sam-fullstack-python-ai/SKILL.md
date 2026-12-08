@@ -12,6 +12,7 @@ Load the per-stack skills and follow them. This skill only covers how the parts 
 | Backend | `sam-python-fastapi` (layout A, B, or C) |
 | Training and inference | `sam-python-deep-learning` |
 | Frontend | `sam-react-frontend` |
+| Visual design | `sam-ui-design` |
 | Containers | `sam-docker-infra` |
 
 ## Project Structure
