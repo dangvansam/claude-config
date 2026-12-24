@@ -52,7 +52,8 @@
     "github@claude-plugins-official": true,
     "gitlab@claude-plugins-official": true,
     "browser-use@claude-plugins-official": true,
-    "open-code-review@open-code-review": true
+    "open-code-review@open-code-review": true,
+    "modern-web-guidance@googlechrome": true
   },
   "extraKnownMarketplaces": {
     "liquid-glass-skills": {
@@ -83,6 +84,12 @@
       "source": {
         "source": "github",
         "repo": "alibaba/open-code-review"
+      }
+    },
+    "googlechrome": {
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance"
       }
     }
   },
